@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para você ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    background: rgba(0,0,0,0.3);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+.timer {
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Eu te amo ❤️</h1>
+    
+    <p>Estamos juntos há:</p>
+    
+    <div class="timer" id="tempo"></div>
+
+    <p style="margin-top:20px;">
+        Cada segundo com você é especial 💖
+    </p>
+</div>
+
+<script>
+
+// COLOCA A DATA QUE VOCÊS COMEÇARAM
+let inicio = new Date("2025-10-03 19:58:32");
+
+function atualizarTempo() {
+    let agora = new Date();
+    let diff = agora - inicio;
+
+    let dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let minutos = Math.floor((diff / (1000 * 60)) % 60);
+    let segundos = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("tempo").innerHTML =
+        dias + " dias, " +
+        horas + " horas, " +
+        minutos + " min, " +
+        segundos + " seg";
+}
+
+setInterval(atualizarTempo, 1000);
+
+</script>
+
+</body>
+</html>    
